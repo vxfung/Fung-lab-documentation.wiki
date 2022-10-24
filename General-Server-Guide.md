@@ -1,0 +1,22 @@
+# Moving `.conda` to Project Space
+On a computing cluster, every account is assigned a **home** directory. On [NERSC](https://github.com/vxfung/Fung-lab-documentation/wiki/NERSC-Manual), the home directory is capped at 40GB while it is 10GB on [PACE](). This becomes a problem when you have a handful of conda environments and they take up more space than your home directory has.
+
+## What is `.conda`
+> `.conda` is a folder resides in your root directory, you can view it by doing `ls -l -a ~/`
+
+On some computing systems, the installation location of conda is not always writable to the current user. This happens most often on centralized computing clusters (such as NERSC and PACE) shared by many users. Yet, when creating a new conda environment, anaconda always requires one user-writable location to store package cache and directory information for that particular environment. When the installation location is not accessible, anaconda will write to `.conda` folder instead.
+
+## Create Symbolic Link for `.conda`
+Since the project directory usually has a lot more free space, we can move the `.conda` folder to the project space and create a [symbolic link](https://en.wikipedia.org/wiki/Symbolic_link) for it in our root directory. This is equivalent to moving large conda environments to the project space.
+
+### Example on NERSC
+On NERSC, our project directory is `/global/cfs/projectdirs/m3641/`. If you have not done so yet, create a folder in it using your name.
+
+1. If a `.conda` directory exists in your home directory, you can move it to your folder in the project directory by doing `mv ~/.conda /global/cfs/projectdirs/m3641/YOURNAME/.`. If there is no `.conda` directory, you can create one in the project directory by doing `mkdir /global/cfs/projectdirs/m3641/YOURNAME/.conda`.
+2. Create a symbolic link to the `.conda` directory in the project space by `ln -s /global/cfs/projectdirs/m3641/YOURNAME/.conda ~/.conda`.
+
+If you do `ls -l -a ~/`, you will see the following:
+```
+lrwxrwxrwx    1 username username     43 Oct 11 15:26 .conda -> /global/cfs/projectdirs/m3641/YOURNAME/.conda/
+```
+The arrow `->` shows that our `.conda` is actually pointing to the location in the project space.
