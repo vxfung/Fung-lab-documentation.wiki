@@ -6,7 +6,7 @@ There are two main NERSC systems: **cori** (CPU nodes) and **perlmutter** (CPU +
 To connect to NERSC, you need:
 
 1. An account with username, password and two-factor authentication.
-2. Access to a project with computational/storage resources
+2. Access to a project with computational/storage resources.
 
 Locally, you need a terminal application. For Linux/MacOS, you can use the default Terminal app. For Windows, you may download [Windows Terminal](https://apps.microsoft.com/store/detail/windows-terminal/9N0DX20HK701?hl=en-us&gl=us).
 
