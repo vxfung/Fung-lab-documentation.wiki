@@ -50,6 +50,34 @@ qsub -l walltime=04:00:00 -l nodes=2:ppn=4 -l pmem=1gb -q inferno -I -A xxxxxx
 Phoenix also provides on-demand applications online, such as **Jupyter**, **MATLAB** and **RStudio**. To use these applications, visit [Open OnDemand](https://ondemand-phoenix.pace.gatech.edu/).
 
 ## Job Submission
-While an interactive session is useful in debugging your code and setting up environments, it is advised to submit computationally intensive jobs that will take longer than 30mins through the scheduler. We do so through a **PBS** script.
+While an interactive session is useful in debugging your code and setting up environments, it is advised to submit computationally intensive jobs that will take longer than 30mins through the scheduler. We do so through a **PBS** (Portable Bash Script).
 
-![](https://docs.pace.gatech.edu/img/clusterFlow.jpg)
+The following is an example PBS script named `example.pbs`:
+
+```
+#PBS -N example_run                                 # name of job
+#PBS -A GT-vfung3                                   # account to which job is charged, ex: GT-gburdell3
+#PBS -l nodes=1:ppn=4:gpus=1:exclusive_process      # resources allocated, 1 node 24 processors 1 GPU
+#PBS -l pmem=8gb                                    # memory per core
+#PBS -l walltime=02:00:00                           # job will run at most 2hrs
+#PBS -q inferno                                     # job is submitted to inferno queue
+#PBS -j oe                                          # output and error is combined into the same file
+#PBS -o example.out                                 # output file is named example.out
+#PBS -m abe                                         # sends an email when a) job aborted b) job begins e) job ends
+                                                    # computation starts here
+
+module load anaconda3/2021.05
+conda activate my_env
+cd /directory/to/your/project/
+python main.py
+
+```
+
+We can submit the job described in `example.pbs` by doing `qsub example.pbs`. A job ID will be returned and you can check the status of the your job by doing `qstat 4074332` (suppose the job ID is `4074332`). You can also view the status of your jobs on [Open OnDemand](https://ondemand-phoenix.pace.gatech.edu/).
+
+A few things to note about the Phoenix job queue:
+
+1. Try your best to accurately estimate the time needed for your job to complete. The longer the requested duration, the longer it takes for your job to get assigned.
+2. Leave a blank line at the end of your PBS script to avoid unknown errors.
+
+For more information, see the official PACE [PBS guide](https://docs.pace.gatech.edu/software/PBS_script_guide/). 
