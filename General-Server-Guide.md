@@ -1,5 +1,6 @@
 # Table of Contents
 1. [Moving `.conda` to Project Space](#moving-conda-to-project-space)
+2. [Creating Command-line Shortcuts](#creating-command-line-shortcuts)
 
 # Moving `.conda` to Project Space
 On a computing cluster, every account is assigned a **home** directory. On [NERSC](https://github.com/vxfung/Fung-lab-documentation/wiki/NERSC-Manual), the home directory is capped at 40GB while it is 10GB on [PACE](). This becomes a problem when you have a handful of conda environments and they take up more space than your home directory has.
@@ -33,3 +34,6 @@ salloc --nodes 1 --qos interactive --time 04:00:00 --constraint gpu --gpus 4 --a
 
 We can save this as a **bash** function to `~/.bashrc`. 
 
+> Note that both NERSC and PACE uses bash shell and thus we will need to make modification to `~/.bashrc`. It is best to first check which shell an operating system is using by doing `echo $SHELL`.
+
+To edit `~/.bashrc`, we can open it using `vim ~/.bashrc` on NERSC, `nano ~/.bashrc` on PACE or through remote development using VS Code.
