@@ -2,6 +2,12 @@ The the Partnership for an Advanced Computing Environment (**PACE**) provides GT
 
 There are two main computing clusters on PACE: **Phoenix** and **Hive**. Currently, our group only has access to the Phoenix cluster.
 
+# Table of Contents
+1. [Pre-requisite](#pre-requisite)
+2. [Login](#login)
+3. [Acquiring Computing Resources](#acquiring-computing-resources)
+4. [Conda Environment](#conda-environment)
+
 # Pre-requisite
 To connect to PACE/Phoenix, you need:
 
