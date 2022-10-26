@@ -81,3 +81,18 @@ A few things to note about the Phoenix job queue:
 2. Leave a blank line at the end of your PBS script to avoid unknown errors.
 
 For more information, see the official PACE [PBS guide](https://docs.pace.gatech.edu/software/PBS_script_guide/). 
+
+# Conda Environment
+PACE has several anaconda installations available. You can view them with
+
+```
+module avail anaconda
+```
+
+It is recommended to use the latest installation, e.g. `anaconda3/2021.05`. To load it, do
+
+```
+module load anaconda3/2021.05
+```
+
+After running the above command, you can use `conda` for installing and managing your Python packages, or creating new conda environments. 
