@@ -26,6 +26,8 @@ lrwxrwxrwx    1 username username     43 Oct 11 15:26 .conda -> /global/cfs/proj
 The arrow `->` shows that our `.conda` is actually pointing to the location in the project space.
 
 # Creating Command-line Shortcuts
+
+## Functions
 We can make life a lot easier with command-line shortcuts. For instance, to gain an interactive computing session on NERSC, we would need to type in the following:
 
 ```
@@ -36,4 +38,34 @@ We can save this as a **bash** function to `~/.bashrc`.
 
 > Note that both NERSC and PACE uses bash shell and thus we will need to make modification to `~/.bashrc`. It is best to first check which shell an operating system is using by doing `echo $SHELL`.
 
-To edit `~/.bashrc`, we can open it using `vim ~/.bashrc` on NERSC, `nano ~/.bashrc` on PACE or through remote development using VS Code.
+To edit `~/.bashrc`, we can open it by
+- `vim ~/.bashrc` on NERSC (check out this [vim cheatsheet](https://vim.rtorr.com/)), 
+- `nano ~/.bashrc` on PACE (check out this [nano cheatsheet](https://www.nano-editor.org/dist/latest/cheatsheet.html)),
+- Remote development using VS Code for both NERSC and PACE.
+
+At the bottom of `~/.bashrc`, we can add
+
+```
+four_gpus(){
+salloc --nodes 1 --qos interactive --time 04:00:00 --constraint gpu --gpus 4 --account=m3641_g
+}
+```
+
+Here, `four_gpus` is the name of the bash function we created. After saving and closing `~/.bashrc`, we need to reload it by
+
+```
+source ~/.bashrc
+```
+
+This is because `.bashrc` is run only once after the shell starts (which means that you don't have to do this command in your next login).
+
+Now, if your type `four_gpus` and press Enter, you will see that you are requesting for an interactive session.
+
+## Aliases
+Aliases are another powerful supplement to the current commands. An alias can be created by adding the following line to your `~/.bashrc`:
+
+```
+alias l='ls -l -a'
+```
+
+This means that we are creating a new command `l` which is equivalent to the command `ls -l -a`.
