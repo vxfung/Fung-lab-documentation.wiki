@@ -52,5 +52,4 @@ Phoenix also provides on-demand applications online, such as **Jupyter**, **MATL
 ## Job Submission
 While an interactive session is useful in debugging your code and setting up environments, it is advised to submit computationally intensive jobs that will take longer than 30mins through the scheduler. We do so through a **PBS** script.
 
-<div align="center">
-<img src="https://docs.pace.gatech.edu/img/clusterFlow.jpg">
+![](https://docs.pace.gatech.edu/img/clusterFlow.jpg)
