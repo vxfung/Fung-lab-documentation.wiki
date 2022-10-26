@@ -97,4 +97,4 @@ module load anaconda3/2021.05
 
 After running the above command, you can use `conda` for installing and managing your Python packages, or creating new conda environments. 
 
-> ❗️ It is strongly recommended to move your `.conda` directory from `root` to the project space. See [General Server Guide](https://github.com/vxfung/Fung-lab-documentation/wiki/General-Server-Guide) or [PACE Conda One-Time Setup](https://docs.pace.gatech.edu/software/anacondaEnv/).
+> ❗️ It is strongly recommended to move your `.conda` directory from `root` to the project space as your root directory is only allocated with 10GB of storage. See [General Server Guide](https://github.com/vxfung/Fung-lab-documentation/wiki/General-Server-Guide) or [PACE Conda One-Time Setup](https://docs.pace.gatech.edu/software/anacondaEnv/).
