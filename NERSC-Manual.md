@@ -2,6 +2,12 @@ National Energy Research Scientific Computing (NERSC) provides High Performance 
 
 There are two main NERSC systems: **cori** (CPU nodes) and **perlmutter** (CPU + GPU nodes). As the latter is intended to replace the former, cori will be decommissioned on Jan 17, 2023. In this manual, we will be using perlmutter for demonstration purposes, but the same procedures should work for cori as well.
 
+# Table of Contents
+1. [Pre-requisite](#pre-requisite)
+2. [Login](#login)
+3. [Acquiring Computing Resources](#acquiring-computing-resources)
+4. [Conda Environment](#conda-environment)
+
 # Pre-requisite
 To connect to NERSC, you need:
 
