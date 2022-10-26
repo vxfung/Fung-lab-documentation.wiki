@@ -22,7 +22,7 @@ ssh georgeburdell@login-phoenix.pace.gatech.edu
 
 The ssh client will prompt you to enter your GT `password`.
 
-Currently, PACE does **not** offer password-less login options.
+> Currently, PACE does **not** offer password-less login options.
 
 # Acquiring Computing Resources
 Once you established a connection to PACE/Phoenix, you will be assigned to one of the login nodes. You **should not** be running computationally expensive tasks or jobs on the login node. This sometimes includes creating a new `conda` environment. To gain dedicated resources, see below.
@@ -96,3 +96,5 @@ module load anaconda3/2021.05
 ```
 
 After running the above command, you can use `conda` for installing and managing your Python packages, or creating new conda environments. 
+
+> ❗️ It is strongly recommended to move your `.conda` directory from `root` to the project space. See [General Server Guide](https://github.com/vxfung/Fung-lab-documentation/wiki/General-Server-Guide) or [PACE Conda One-Time Setup](https://docs.pace.gatech.edu/software/anacondaEnv/).
