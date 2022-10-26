@@ -23,3 +23,13 @@ If you do `ls -l -a ~/`, you will see the following:
 lrwxrwxrwx    1 username username     43 Oct 11 15:26 .conda -> /global/cfs/projectdirs/m3641/YOURNAME/.conda/
 ```
 The arrow `->` shows that our `.conda` is actually pointing to the location in the project space.
+
+# Creating Command-line Shortcuts
+We can make life a lot easier with command-line shortcuts. For instance, to gain an interactive computing session on NERSC, we would need to type in the following:
+
+```
+salloc --nodes 1 --qos interactive --time 04:00:00 --constraint gpu --gpus 4 --account=m3641_g
+```
+
+We can save this as a **bash** function to `~/.bashrc`. 
+
