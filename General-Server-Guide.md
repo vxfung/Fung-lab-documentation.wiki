@@ -1,6 +1,7 @@
 # Table of Contents
 1. [Moving `.conda` to Project Space](#moving-conda-to-project-space)
 2. [Creating Command-line Shortcuts](#creating-command-line-shortcuts)
+3. [Remote Development Through VS Code](#remote-development-through-vs-code)
 
 # Moving `.conda` to Project Space
 On a computing cluster, every account is assigned a **home** directory. On [NERSC](https://github.com/vxfung/Fung-lab-documentation/wiki/NERSC-Manual), the home directory is capped at 40GB while it is 10GB on [PACE](). This becomes a problem when you have a handful of conda environments and they take up more space than your home directory has.
