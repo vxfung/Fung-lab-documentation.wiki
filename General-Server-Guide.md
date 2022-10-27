@@ -69,3 +69,9 @@ alias l='ls -l -a'
 ```
 
 This means that we are creating a new command `l` which is equivalent to the command `ls -l -a`.
+
+Since we often need to access certain paths in our project space, we can add the following to `~/.bashrc`:
+
+```
+alias datasets="cd /path/to/dataset/folder/"
+```
