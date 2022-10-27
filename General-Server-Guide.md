@@ -111,6 +111,6 @@ Once the Remove Development extension pack is installed, access the VS code **co
 - `Shift + Command + P` on Mac
 - `Shift + Ctrl + P` on Windows/Linux
 
-In the command palette, search for `Remote-SSH: Connect to Host...`. Press `Enter` and you show see a list of available servers as indicated in your `~/.ssh/config` file.
+In the command palette, search for `Remote-SSH: Connect to Host...`. Press `Enter` and you will see a list of available servers as indicated in your `~/.ssh/config` file.
 
 Choose the server you wish to connect. If password-less connection is not enabled, VS code will prompt you to enter your password. You can click on the File Explorer on the sidebar menu to open a directory or project (password is prompted one more time).
