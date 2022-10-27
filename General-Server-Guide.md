@@ -104,3 +104,13 @@ Host pmutter
 ```
 
 Since PACE does not support password-less connection, we can simply remove the `IdentityFile` line.
+
+## Using Remove Development
+Once the Remove Development extension pack is installed, access the VS code **command palette** by doing
+
+- `Shift + Command + P` on Mac
+- `Shift + Ctrl + P` on Windows/Linux
+
+In the command palette, search for `Remote-SSH: Connect to Host...`. Press `Enter` and you show see a list of available servers as indicated in your `~/.ssh/config` file.
+
+Choose the server you wish to connect. If password-less connection is not enabled, VS code will prompt you to enter your password. You can click on the File Explorer on the sidebar menu to open a directory or project (password is prompted one more time).
