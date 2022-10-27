@@ -75,3 +75,31 @@ Since we often need to access certain paths in our project space, we can add the
 ```
 alias datasets="cd /path/to/dataset/folder/"
 ```
+
+# Remote Development Through VS Code
+You can do remote development through the VS Code Remote Development Extension Pack.
+
+## Pre-requisite
+1. Install [Visual Studio Code](https://code.visualstudio.com/)
+2. Install the VS Code [Remote Development Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack)
+3. Set up `~/.ssh/config`
+
+To set up `~/.ssh/config`, simply open the file using any editor and add a remote server to the bottom of the file according to the following format:
+
+```
+Host <server-name>
+  User <username>
+  Hostname <url or ip address>
+  IdentityFile <path to ssh key for passwordless connection>
+```
+
+The following is an example based on NERSC Perlmutter:
+
+```
+Host pmutter
+  User <your-username>
+  Hostname perlmutter-p1.nersc.gov
+  IdentityFile ~/.ssh/nersc
+```
+
+Since PACE does not support password-less connection, we can simply remove the `IdentityFile` line.
