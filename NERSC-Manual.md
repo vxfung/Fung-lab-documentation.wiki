@@ -49,7 +49,7 @@ If the downloaded script `sshproxy.sh` is not executable, do:
 chmod u+x sshproxy.sh
 ```
 
-To generate the ssh keys, do:
+To generate the ssh keys, do (note: if your NERSC username doesn't match the one on your laptop, use `-u <NERSC username>` flag:
 
 ```
 ./sshproxy.sh
