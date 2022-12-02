@@ -1,7 +1,8 @@
 # Table of Contents
 1. [Moving `.conda` to Project Space](#moving-conda-to-project-space)
 2. [Creating Command-line Shortcuts](#creating-command-line-shortcuts)
-3. [Remote Development Through VS Code](#remote-development-through-vs-code)
+3. [Remote Development](#remote-development)
+4. [Mounting the Remote Server Locally](#mounting-the-remote-server-locally)
 
 # Moving `.conda` to Project Space
 On a computing cluster, every account is assigned a **home** directory. On [NERSC](https://github.com/vxfung/Fung-lab-documentation/wiki/NERSC-Manual), the home directory is capped at 40GB while it is 10GB on [PACE](). This becomes a problem when you have a handful of conda environments and they take up more space than your home directory has.
@@ -139,3 +140,52 @@ Once the Remove Development extension pack is installed, access the VS code **co
 In the command palette, search for `Remote-SSH: Connect to Host...`. Press `Enter` and you will see a list of available servers as indicated in your `~/.ssh/config` file.
 
 Choose the server you wish to connect. If password-less connection is not enabled, VS code will prompt you to enter your password. You can click on the File Explorer on the sidebar menu to open a directory or project (password is prompted one more time).
+
+
+# Mounting the Remote Server Locally
+
+One option for mounting the file system locally is to use [rclone](https://rclone.org/sftp/) with sftp/ssh.
+
+### Setup:
+1. Install [rclone](https://rclone.org/install/). M1 Mac users see installation steps [below](#m1-mac-installation)
+2. Run: 
+   ```
+   rclone config
+   ```
+3. Follow steps to set up the config for the remote server using sftp. Afterwards, config should be similar to this:
+   ```
+   Options:
+   - type: sftp
+   - host: perlmutter-p1.nersc.gov
+   - user: eisenach
+   - key_file: /Users/seisenach3/.ssh/nersc
+   - idle_timeout: 20m0s
+   ```
+   Note: path to `key_file` must be the absolute path. Also, set up `idle_timeout` in advanced config settings if you'd like a longer timeout (default is 1 minute)
+4. Check that the connection works: 
+   ```
+   rclone lsd <server_name>:
+   ```
+5. Create aliases for mounting and unmounting the server:
+   ```
+   alias mount_remote="rclone mount <name_of_server>:/global/cfs/projectdirs/m3641/ <path_to_local_files> --volname nersc_server --daemon"
+   alias unmount_remote="umount <path_to_local_files>"
+   ```
+
+   The `--daemon` flag forces the process to run in the background mode, however, on Windows, only foreground mode is available, so this flag will be ignored.
+
+### M1 Mac Installation:
+1. set up FUSE
+   ```
+   brew install --cask macfuse
+   ```
+2. [Enable support for third-party kernel extensions](https://github.com/macfuse/macfuse/wiki/Getting-Started#enabling-support-for-third-party-kernel-extensions-apple-silicon-macs)
+3. Install rclone using the fuse-dependent rclone formula: 
+   ```
+   brew install gromgit/fuse/rclone-mac
+   ```
+4. Point rclone to rclone-mac by adding it in the ~/.zshrc: 
+   ```
+   PATH="/opt/homebrew/opt/rclone-mac/libexec/rclone:$PATH"
+   ```
+5. Follow steps above
