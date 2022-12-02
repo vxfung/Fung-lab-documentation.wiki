@@ -168,7 +168,7 @@ One option for mounting the file system locally is to use [rclone](https://rclon
    ```
 5. Create aliases for mounting and unmounting the server:
    ```
-   alias mount_remote="rclone mount <name_of_server>:/global/cfs/projectdirs/m3641/ <path_to_local_files> --volname nersc_server --daemon"
+   alias mount_remote="rclone mount <server_name>:/global/cfs/projectdirs/m3641/ <path_to_local_files> --volname nersc_server --daemon"
    alias unmount_remote="umount <path_to_local_files>"
    ```
 
