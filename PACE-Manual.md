@@ -1,4 +1,4 @@
-The the Partnership for an Advanced Computing Environment (**PACE**) provides GT faculty participants a sustainable leading-edge high performance computing (HPC) infrastructure with technical support services.
+The Partnership for an Advanced Computing Environment (**PACE**) provides GT faculty participants a sustainable leading-edge high performance computing (HPC) infrastructure with technical support services.
 
 There are two main computing clusters on PACE: **Phoenix** and **Hive**. Currently, our group only has access to the Phoenix cluster.
 
