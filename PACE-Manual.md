@@ -40,6 +40,7 @@ Once you established a connection to PACE/Phoenix, you will be assigned to one o
 
 ## Interactive
 ### GPU
+#### Phoenix
 To acquire an interactive session with 1 dedicated GPU for 4 hours, do
 
 ```
@@ -47,6 +48,11 @@ qsub -l walltime=04:00:00 -l nodes=1:ppn=8:gpus=1:exclusive_process -l pmem=2gb 
 ```
 
 > For our group, `-A xxxxxx` should be `-A GT-vfung3`.
+
+#### Hive
+```
+salloc -A GT-vfung3 -t 4:00:00 -p hive-gpu-short -N 1 --gres=gpu:1
+```
 
 ### CPU
 To acquire an interactive session for 4 hours, do
@@ -61,6 +67,7 @@ qsub -l walltime=04:00:00 -l nodes=2:ppn=4 -l pmem=1gb -q inferno -I -A xxxxxx
 Phoenix also provides on-demand applications online, such as **Jupyter**, **MATLAB** and **RStudio**. To use these applications, visit [Open OnDemand](https://ondemand-phoenix.pace.gatech.edu/).
 
 ## Job Submission
+### Phoenix
 While an interactive session is useful in debugging your code and setting up environments, it is advised to submit computationally intensive jobs that will take longer than 30mins through the scheduler. We do so through a **PBS** (Portable Bash Script).
 
 The following is an example PBS script named `example.pbs`:
@@ -91,7 +98,25 @@ A few things to note about the Phoenix job queue:
 1. Try your best to accurately estimate the time needed for your job to complete. The longer the requested duration, the longer it takes for your job to get assigned.
 2. Leave a blank line at the end of your PBS script to avoid unknown errors.
 
-For more information, see the official PACE [PBS guide](https://docs.pace.gatech.edu/software/PBS_script_guide/). 
+For more information, see the official PACE [PBS guide](https://docs.pace.gatech.edu/software/PBS_script_guide/).
+
+### Hive
+Example script using slurm, requesting 1 GPU for 1 day
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=1:00:00:00
+#SBATCH --account=hive-vfung3
+#SBATCH -p hive-gpu
+
+# set up for problem & define any environment variables here
+module load anaconda3/2022.05.0.1
+conda activate matdeeplearn
+python MatDeepLearn_dev/scripts/main.py --run_mode=train --config_path=MatDeepLearn_dev/configs/examples/CGCNN_MP_data.yaml
+
+# perform any cleanup or short post-processing here
+```
 
 # Conda Environment
 PACE has several anaconda installations available. You can view them with
