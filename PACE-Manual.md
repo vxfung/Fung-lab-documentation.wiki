@@ -106,7 +106,7 @@ Example script using slurm, requesting 1 GPU for 1 day
 #!/bin/bash
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:1
-#SBATCH --time=1:00:00:00
+#SBATCH --time=24:00:00
 #SBATCH --account=hive-vfung3
 #SBATCH -p hive-gpu
 
