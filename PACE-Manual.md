@@ -39,7 +39,7 @@ To avoid entering your password every time when you need to connect to PACE, you
 ```
 ssh-keygen
 ```
-You will be prompted with the following line: `Enter file in which to save the key (/Users/georgeburdell/.ssh/id_rsa):`, which is essentially asking you to name your keys (default is `id_rsa`). In our case, key in `pace` and press enter. If prompted to enter passphrase, just skip for now.
+You will be prompted with the following line: `Enter file in which to save the key (/Users/georgeburdell/.ssh/id_rsa):`, which is essentially asking you to name your keys (default is `id_rsa`). In our case, key in `pace` and press enter. If prompted to enter passphrase, just skip by pressing enter for now.
 
 When the generation ends, you will find two keys: `pace` and `pace.pub` under the current directory. If the current directory is not `~/.ssh/`, you might want to move these two keys there by `mv pace pace.pub ~/.ssh`. 
 
@@ -61,6 +61,8 @@ Host pace
 ```
 
 Note that the `IdentityFile` line has to point to the secret key `pace`, the one without `.pub` extension!
+
+Now, make sure to save the changes and in your terminal, do `ssh pace`. No password should be required now.
 
 # Acquiring Computing Resources
 Once you established a connection to PACE/Phoenix, you will be assigned to one of the login nodes. You **should not** be running computationally expensive tasks or jobs on the login node. This sometimes includes creating a new `conda` environment. To gain dedicated resources, see below.
