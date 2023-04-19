@@ -39,7 +39,7 @@ To avoid entering your password every time when you need to connect to PACE, you
 ```
 ssh-keygen
 ```
-You will be prompted with the following line: `Enter file in which to save the key (/Users/shuyijia/.ssh/id_rsa):`, which is essentially asking you to name your keys (default is `id_rsa`). In our case, key in `pace` and press enter. If prompted to enter passphrase, just skip for now.
+You will be prompted with the following line: `Enter file in which to save the key (/Users/georgeburdell/.ssh/id_rsa):`, which is essentially asking you to name your keys (default is `id_rsa`). In our case, key in `pace` and press enter. If prompted to enter passphrase, just skip for now.
 
 When the generation ends, you will find two keys: `pace` and `pace.pub` under the current directory. If the current directory is not `~/.ssh/`, you might want to move these two keys there by `mv pace pace.pub ~/.ssh`. 
 
