@@ -33,7 +33,34 @@ ssh georgeburdell@login-hive-slurm.pace.gatech.edu
 
 The ssh client will prompt you to enter your GT `password`.
 
-> Currently, PACE does **not** offer password-less login options.
+## SSH Key Login
+To avoid entering your password every time when you need to connect to PACE, you can generate an SSH key pair for authentication. First, in your local computer's terminal, generate the key pair by
+
+```
+ssh-keygen
+```
+You will be prompted with the following line: `Enter file in which to save the key (/Users/shuyijia/.ssh/id_rsa):`, which is essentially asking you to name your keys (default is `id_rsa`). In our case, key in `pace` and press enter. If prompted to enter passphrase, just skip for now.
+
+When the generation ends, you will find two keys: `pace` and `pace.pub` under the current directory. If the current directory is not `~/.ssh/`, you might want to move these two keys there by `mv pace pace.pub ~/.ssh`. 
+
+Next, we want PACE to host the public key (`pace.pub`). To do this, we can simply do the following:
+
+```
+ssh-copy-id -i /path/to/pace.pub georgeburdell@login-phoenix.pace.gatech.edu
+```
+
+You will need to key in your password for this action.
+
+Lastly, we just need to edit `~/.ssh/config` accordingly. Below is an example:
+
+```
+Host pace
+  User georgeburdell
+  Hostname login-phoenix.pace.gatech.edu
+  IdentityFile /path/to/pace
+```
+
+Note that the `IdentityFile` line has to point to the secret key `pace`, the one without `.pub` extension!
 
 # Acquiring Computing Resources
 Once you established a connection to PACE/Phoenix, you will be assigned to one of the login nodes. You **should not** be running computationally expensive tasks or jobs on the login node. This sometimes includes creating a new `conda` environment. To gain dedicated resources, see below.
