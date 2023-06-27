@@ -126,7 +126,7 @@ cd /path/to/project/
 python main.py
 ```
 
-We can submit the job described in `run.sh` by simply doing `sbatch run.sh`. To monitor all of your submitted jobs, do `sqs`.
+The above script requests for a single node with 10 cores and 64G memory for 10 hours. We can submit `run.sh` by simply doing `sbatch run.sh`. To monitor all of your submitted jobs, do `sqs`.
 
 # Conda Environment
 To load NERSC's built-in conda environment, do
