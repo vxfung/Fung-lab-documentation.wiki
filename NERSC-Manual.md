@@ -101,6 +101,33 @@ salloc --nodes 1 --qos interactive --time 04:00:00 --constraint cpu --account=mx
 
 > For our group, the account should be `m3641` without the trailing `_g`.
 
+## Job Submission
+The maximum allowed wall clock time on an interactive node with GPU on perlmutter is 4 hours. However, if we submit a job through `sbatch`, this limit can be extended to 12 hours. 
+
+The following is an example bash script named `run.sh`:
+
+```
+#!/bin/bash
+#SBATCH -A m3641_g  
+#SBATCH -C gpu
+#SBATCH -q regular
+#SBATCH -t 10:00:00
+#SBATCH -n 1
+#SBATCH --ntasks-per-node=1
+#SBATCH -c 10
+#SBATCH --gpus-per-task=4
+#SBATCH --mem=64G
+
+export SLURM_CPU_BIND="cores"
+module load python
+conda activate myenv
+
+cd /path/to/project/
+python main.py
+```
+
+We can submit the job described in `run.sh` by simply doing `sbatch run.sh`. To monitor all of your submitted jobs, do `sqs`.
+
 # Conda Environment
 To load NERSC's built-in conda environment, do
 
