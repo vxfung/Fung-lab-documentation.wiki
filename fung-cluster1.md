@@ -3,6 +3,9 @@ Our group's first dedicated local server `fung-cluster1` went online on 2nd Feb 
 While there is no queue system on the computing resources and thus in general the "first come - first served" principle applies, good etiquette is encouraged. For instance, use `GPU 0` for quick experimentation and prototyping only and leave long-running jobs to `GPU 1-7`.
 
 # Table of Contents
+1. [Pre-requisite](#pre-requisite)
+2. [Login](#login)
+3. [Setting Up Conda](#setting-up-conda)
 
 # Pre-requisite
 To connect to `fung-cluster1`, you need:
