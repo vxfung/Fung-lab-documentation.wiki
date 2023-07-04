@@ -75,7 +75,7 @@ The Phoenix cluster migrated from TORQUE to the Slurm scheduler in October 2022 
 To acquire an interactive session with 1 dedicated A100 GPU for an hour, do
 
 ```
-salloc -qinferno -N1 --ntasks-per-node=4 -t3:00:00 --gres=gpu:A100:1 -A xxxxxx
+salloc -qinferno -N1 --ntasks-per-node=4 -t1:00:00 --gres=gpu:A100:1 -A xxxxxx
 ```
 
 > For our group, `-A xxxxxx` should be `-A gts-vfung3`.
