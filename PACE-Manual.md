@@ -70,13 +70,17 @@ Once you established a connection to PACE/Phoenix, you will be assigned to one o
 ## Interactive
 ### GPU
 #### Phoenix
-To acquire an interactive session with 1 dedicated GPU for 4 hours, do
+The Phoenix cluster migrated from TORQUE to the Slurm scheduler in October 2022 to January 2023. This means that commands like `qsub` are not recognized anymore and users should adopt the use of `sbatch`.
+
+To acquire an interactive session with 1 dedicated A100 GPU for an hour, do
 
 ```
-qsub -l walltime=04:00:00 -l nodes=1:ppn=8:gpus=1:exclusive_process -l pmem=2gb -q inferno -I -A xxxxxx
+salloc -qinferno -N1 --ntasks-per-node=4 -t3:00:00 --gres=gpu:A100:1 -A xxxxxx
 ```
 
-> For our group, `-A xxxxxx` should be `-A GT-vfung3`.
+> For our group, `-A xxxxxx` should be `-A gts-vfung3`.
+
+You can also specify the type of GPU and its corresponding constraints (e.g. A100 40GB vs A100 80GB), please refer to this [guide](https://docs.pace.gatech.edu/phoenix_cluster/slurm_guide_phnx/#job-submission-examples).
 
 #### Hive
 ```
@@ -84,50 +88,50 @@ salloc -A GT-vfung3 -t 4:00:00 -p hive-gpu-short -N 1 --gres=gpu:1
 ```
 
 ### CPU
-To acquire an interactive session for 4 hours, do
+To acquire an interactive session for an hour, do
 
 ```
-qsub -l walltime=04:00:00 -l nodes=2:ppn=4 -l pmem=1gb -q inferno -I -A xxxxxx
+salloc -A xxxxxx -qinferno -N1 --ntasks-per-node=4 -t1:00:00
 ```
 
-> For our group, `-A xxxxxx` should be `-A GT-vfung3`.
+> For our group, `-A xxxxxx` should be `-A gts-vfung3`.
 
 ### On-demand Apps: Jupyter Notebook
 Phoenix also provides on-demand applications online, such as **Jupyter**, **MATLAB** and **RStudio**. To use these applications, visit [Open OnDemand](https://ondemand-phoenix.pace.gatech.edu/).
 
 ## Job Submission
 ### Phoenix
-While an interactive session is useful in debugging your code and setting up environments, it is advised to submit computationally intensive jobs that will take longer than 30mins through the scheduler. We do so through a **PBS** (Portable Bash Script).
+While an interactive session is useful in debugging your code and setting up environments, it is advised to submit computationally intensive jobs that will take longer than 30 mins through the scheduler. We do so through a bash script.
 
-The following is an example PBS script named `example.pbs`:
+The following is an example bash script named `example.sh`:
 
 ```
-#PBS -N example_run                                 # name of job
-#PBS -A GT-vfung3                                   # account to which job is charged, ex: GT-gburdell3
-#PBS -l nodes=1:ppn=4:gpus=1:exclusive_process      # resources allocated, 1 node 24 processors 1 GPU
-#PBS -l pmem=8gb                                    # memory per core
-#PBS -l walltime=02:00:00                           # job will run at most 2hrs
-#PBS -q inferno                                     # job is submitted to inferno queue
-#PBS -j oe                                          # output and error is combined into the same file
-#PBS -o example.out                                 # output file is named example.out
-#PBS -m abe                                         # sends an email when a) job aborted b) job begins e) job ends
-                                                    # computation starts here
+#!/bin/bash
 
-module load anaconda3/2021.05
+#SBATCH -J sample_run1                       # Job name
+#SBATCH -A gts-vfung3                        # Charge account
+#SBATCH -N1 --gres=gpu:A100:1                # Number of nodes and GPUs required
+#SBATCH --mem-per-gpu=64G                    # Memory per gpu
+#SBATCH -t1:00:00                            # Duration of the job (Ex: 15 mins)
+#SBATCH -qinferno                            # QOS name
+#SBATCH -o sample_run1.out                   # Combined output and error messages file
+#SBATCH --mail-type=BEGIN,END,FAIL           # Mail preferences
+#SBATCH --mail-user=xyz@gatech.edu           # e-mail address for notifications
+
+module load anaconda3
 conda activate my_env
 cd /directory/to/your/project/
 python main.py
-
 ```
 
-We can submit the job described in `example.pbs` by doing `qsub example.pbs`. A job ID will be returned and you can check the status of the your job by doing `qstat 4074332` (suppose the job ID is `4074332`). You can also view the status of your jobs on [Open OnDemand](https://ondemand-phoenix.pace.gatech.edu/).
+We can submit the job described in `example.sh` by doing `sbatch example.sh`. A job ID will be returned and you can check the status of the your job by doing `squeue --job <job-id>`. You can also view all of your jobs by `squeue -u <user-name>`.
 
 A few things to note about the Phoenix job queue:
 
 1. Try your best to accurately estimate the time needed for your job to complete. The longer the requested duration, the longer it takes for your job to get assigned.
-2. Leave a blank line at the end of your PBS script to avoid unknown errors.
+2. Leave a blank line at the end of your sh script to avoid unknown errors.
 
-For more information, see the official PACE [PBS guide](https://docs.pace.gatech.edu/software/PBS_script_guide/).
+For more information, see the official PACE [Slurm guide](https://docs.pace.gatech.edu/phoenix_cluster/slurm_phnx/).
 
 ### Hive
 Example script using slurm, requesting 1 GPU for 1 day
@@ -158,6 +162,12 @@ It is recommended to use the latest installation, e.g. `anaconda3/2021.05`. To l
 
 ```
 module load anaconda3/2021.05
+```
+
+Alternatively, you can load the latest conda installation by simply doing
+
+```
+module load anaconda3
 ```
 
 After running the above command, you can use `conda` for installing and managing your Python packages, or creating new conda environments. 
