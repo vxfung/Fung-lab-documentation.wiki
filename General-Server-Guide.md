@@ -127,8 +127,6 @@ Host pmutter
   IdentityFile ~/.ssh/nersc
 ```
 
-Since PACE does not support password-less connection, we can simply remove the `IdentityFile` line.
-
 ### Using Remove Development
 Once the Remove Development extension pack is installed, access the VS code **command palette** by doing
 
