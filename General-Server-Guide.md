@@ -8,7 +8,7 @@
 On a computing cluster, every account is assigned a **home** directory. On [NERSC](https://github.com/vxfung/Fung-lab-documentation/wiki/NERSC-Manual), the home directory is capped at 40GB while it is 10GB on [PACE](). This becomes a problem when you have a handful of conda environments and they take up more space than your home directory has.
 
 ## What is `.conda`
-> `.conda` is a folder resides in your root directory, you can view it by doing `ls -l -a ~/`
+> `.conda` is a folder that resides in your root directory, you can view it by doing `ls -l -a ~/`
 
 On some computing systems, the installation location of conda is not always writable to the current user. This happens most often on centralized computing clusters (such as NERSC and PACE) shared by many users. Yet, when creating a new conda environment, anaconda always requires one user-writable location to store package cache and directory information for that particular environment. When the installation location is not accessible, anaconda will write to `.conda` folder instead.
 
