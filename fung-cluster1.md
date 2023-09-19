@@ -29,7 +29,7 @@ ssh georgeburdell@fung-cluster1.cc.gatech.edu
 
 The password is the same as your GT account password. In general, you need to be on GT network or VPN to connect to `fung-cluster1`.
 
-## Password-less SSH Connection
+## Password-less SSH Connection (optional)
 To avoid entering your password every time when you need to connect to `fung-cluster1`, you can generate an SSH key pair for authentication. First, in your local computer's terminal, generate the key pair by
 
 ```
