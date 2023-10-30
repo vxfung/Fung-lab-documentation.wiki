@@ -3,6 +3,7 @@
 2. [Creating Command-line Shortcuts](#creating-command-line-shortcuts)
 3. [Remote Development](#remote-development)
 4. [Mounting the Remote Server Locally](#mounting-the-remote-server-locally)
+5. [Installing Graphviz without `sudo`](#installing-graphviz-without-sudo)
 
 # Moving `.conda` to Project Space
 On a computing cluster, every account is assigned a **home** directory. On [NERSC](https://github.com/vxfung/Fung-lab-documentation/wiki/NERSC-Manual), the home directory is capped at 40GB while it is 10GB on [PACE](). This becomes a problem when you have a handful of conda environments and they take up more space than your home directory has.
@@ -185,3 +186,52 @@ One option for mounting the file system locally is to use [rclone](https://rclon
    PATH="/opt/homebrew/opt/rclone-mac/libexec/rclone:$PATH"
    ```
 5. Follow steps above
+
+# Installing Graphviz without `sudo`
+Graphviz is an open source graph visualization software that is needed in generating the computational graph in PyTorch, among many other uses. This guide outlines the steps of installing Graphviz on servers without root/sudo access.
+
+### Download and Install
+We need to download the source packages from this [link](https://graphviz.org/download/source/). Typically, you can simply right-click on a stable release link with a '.gz' extension and select 'Copy Link Address'. Here, I am using `graphviz-9.0.0.gz` as an example.
+
+1. Download
+   ```
+   wget https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/9.0.0/graphviz-9.0.0.tar.gz
+   ```
+2. Extract
+   ```
+   tar -xf graphviz-9.0.0.tar.gz
+   ```
+3. Make a folder for Graphviz installation
+   ```
+   mkdir ~/.graphviz
+   ```
+4. Go to the extracted Graphviz folder
+   ```
+   cd graphviz-9.0.0
+   ```
+5. Configure the installation
+   ```
+   ./configure --prefix=~/.graphviz
+   ```
+6. Install
+   ```
+   make
+   make install
+   ```
+### Add to `PATH`
+Open `~/.bashrc` in any editor of your choice (e.g. `nano ~/.bashrc`) and add the following two lines
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.graphviz/lib
+export PATH="$HOME/.graphviz/bin:$PATH"
+```
+Remember to do `source ~/.bashrc` to reload the file.
+### Verify Installation
+We can check the installed Graphviz version by
+```
+dot -V
+```
+To run a simple test, do
+```
+echo 'digraph { a -> b }' | dot -Tsvg > output.svg
+```
+A file named `output.svg` should be generated. If so, you are all set!
